@@ -44423,6 +44423,48 @@ abstract class L10n {
   /// **'管理远程主机'**
   String get remoteManageHosts;
 
+  /// No description provided for @doorSectionTitle.
+  ///
+  /// In zh, this message translates to:
+  /// **'直连主机'**
+  String get doorSectionTitle;
+
+  /// No description provided for @doorAdd.
+  ///
+  /// In zh, this message translates to:
+  /// **'添加直连主机'**
+  String get doorAdd;
+
+  /// No description provided for @doorEdit.
+  ///
+  /// In zh, this message translates to:
+  /// **'编辑直连主机'**
+  String get doorEdit;
+
+  /// No description provided for @doorIntro.
+  ///
+  /// In zh, this message translates to:
+  /// **'经 Tailscale 或局域网直接连接 DSH 门口'**
+  String get doorIntro;
+
+  /// No description provided for @doorAddressLabel.
+  ///
+  /// In zh, this message translates to:
+  /// **'地址'**
+  String get doorAddressLabel;
+
+  /// No description provided for @doorAddressHint.
+  ///
+  /// In zh, this message translates to:
+  /// **'例如 100.68.5.23:2719'**
+  String get doorAddressHint;
+
+  /// No description provided for @doorAddressInvalid.
+  ///
+  /// In zh, this message translates to:
+  /// **'地址格式不对，填写主机和端口，例如 100.68.5.23:2719'**
+  String get doorAddressInvalid;
+
   /// No description provided for @remoteConnectionMethods.
   ///
   /// In zh, this message translates to:
@@ -54046,6 +54088,12 @@ abstract class L10n {
   /// In zh, this message translates to:
   /// **'{name} · 远程'**
   String stateHostRemoteLabel(String name);
+
+  /// No description provided for @stateHostDoorLabel.
+  ///
+  /// In zh, this message translates to:
+  /// **'{name} · 直连'**
+  String stateHostDoorLabel(String name);
 
   /// No description provided for @stateMarketHttpError.
   ///
@@ -66576,6 +66624,12 @@ abstract class L10n {
   /// In zh, this message translates to:
   /// **'经 DSH Remote 中转时打不开网页版，请在那台电脑上打开'**
   String get webRelayUnavailable;
+
+  /// No description provided for @webDoorUnavailable.
+  ///
+  /// In zh, this message translates to:
+  /// **'直连主机不支持在 App 内打开网页版，请在电脑上打开'**
+  String get webDoorUnavailable;
 
   /// No description provided for @webSshHost.
   ///

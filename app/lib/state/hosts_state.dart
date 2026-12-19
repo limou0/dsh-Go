@@ -25,13 +25,14 @@ export '../remote/ssh/ssh_transport.dart' show PresentedHostKey;
 export '../remote/relay/relay_backend.dart' show RelayHost, RelayTrust, RelayUser;
 export '../remote/ssh/ssh_host_config.dart';
 
-/// The kinds of host the app can talk to: this phone's engine, an SSH or relay (DSH Remote) computer, or
-/// a computer with an agent host of its own, this one or one paired through its gateway.
-enum HostKind { local, ssh, relay, computer }
+/// The kinds of host the app can talk to: this phone's engine, an SSH or relay (DSH Remote) computer, a
+/// computer with an agent host of its own (this one or one paired through its gateway), or a 门口
+/// reached directly (usually over Tailscale).
+enum HostKind { local, ssh, relay, computer, door }
 
 /// Identifies a host: the on-device engine, a saved SSH host, a relay
-/// (ds-harness-remote) device, or a computer (`this`, or a paired one by its key hash). Equality is by kind + id; [name] is only a
-/// cached display name for relay hosts (their list lives on the server).
+/// (ds-harness-remote) device, a computer (`this`, or a paired one by its key hash), or a saved 门口.
+/// Equality is by kind + id; [name] is only a cached display name for relay hosts (their list lives on the server).
 class HostRef {
   const HostRef._(this.kind, this.id, [this.name]);
 
@@ -42,6 +43,8 @@ class HostRef {
   const HostRef.relay(String id, {String? name}) : this._(HostKind.relay, id, name);
 
   const HostRef.computer(String id) : this._(HostKind.computer, id);
+
+  const HostRef.door(String id) : this._(HostKind.door, id);
 
   /// The computer the app runs on (desktop).
   static const thisComputer = HostRef.computer('this');
@@ -69,6 +72,7 @@ class HostRef {
         'ssh' => HostRef.ssh(id),
         'relay' => HostRef.relay(id, name: name is String ? name : null),
         'computer' => HostRef.computer(id),
+        'door' => HostRef.door(id),
         _ => fallback,
       };
     } catch (_) {
@@ -86,12 +90,13 @@ class HostRef {
   String toString() => 'HostRef(${kind.name}:$id)';
 }
 
-/// Chat-header label for a connection: "本机", "电脑 · SSH", "家里的 Mac · 远程".
+/// Chat-header label for a connection: "本机", "电脑 · SSH", "家里的 Mac · 远程", "电脑 · 直连".
 String hostLabel(HostKind kind, String? name) => switch (kind) {
   HostKind.local => isDesktop ? appL10n.desktopThisComputer : appL10n.commonThisPhone,
   HostKind.ssh => '${_short(name ?? appL10n.stateSshHost)} · SSH',
   HostKind.relay => appL10n.stateHostRemoteLabel(_short(name ?? appL10n.commonRemoteHost)),
   HostKind.computer => _short(name ?? appL10n.commonRemoteHost),
+  HostKind.door => appL10n.stateHostDoorLabel(_short(name ?? appL10n.commonRemoteHost)),
 };
 
 String _short(String name) {

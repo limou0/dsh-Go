@@ -7,9 +7,6 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../l10n/l10n.dart';
-import '../../performance/performance_state.dart';
-import '../../runtime/local_footprint.dart';
-import '../../runtime/runtime_state.dart';
 import '../common/pressable.dart';
 import '../theme/app_icons.dart';
 import '../theme/theme.dart';
@@ -58,88 +55,30 @@ class RuntimeChoiceView extends ConsumerStatefulWidget {
 }
 
 class _RuntimeChoiceViewState extends ConsumerState<RuntimeChoiceView> {
-  RuntimeOption? _picked;
-
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
-    final footprint = ref.watch(localFootprintProvider).value;
-    final light = ref.watch(performanceDefaultsProvider).recommendRemote;
-    final available = ref.watch(localRuntimeProvider.select((s) => s.available));
-    final suggested = !available || light || footprint?.suggestRemote == true
-        ? RuntimeOption.remote
-        : RuntimeOption.local;
-    final selected = _picked == RuntimeOption.tavern
-        ? RuntimeOption.tavern
-        : available
-        ? _picked ?? suggested
-        : RuntimeOption.remote;
-    final onTavern = widget.onTavern;
-    final colors = DshColors.of(context);
-
-    final String localDetail;
-    var localWarn = false;
-    if (!available) {
-      localDetail = l10n.localEnvUnavailable;
-    } else if (footprint != null && footprint.lowStorage) {
-      localDetail = l10n.localEnvLowStorage(footprint.requiredRoundedMb!);
-      localWarn = true;
-    } else if (footprint?.unpackedMb case final unpacked?) {
-      localDetail = l10n.localEnvThisPhoneDetail(LocalFootprint.round(unpacked), LocalFootprint.engineMemoryMb);
-    } else {
-      localDetail = l10n.localEnvThisPhoneDetailShort(LocalFootprint.engineMemoryMb);
-    }
-
     return OnboardingScaffold(
       leading: widget.leading,
       children: [
         const Spacer(),
         OnboardingHeader(
           icon: AppIcons.remoteHost,
-          title: onTavern == null ? l10n.localEnvChooseTitle : l10n.localEnvChooseUseTitle,
-          message: l10n.localEnvChooseMessage,
+          title: l10n.doorSectionTitle,
+          message: l10n.doorIntro,
         ),
         const SizedBox(height: 28),
-        RuntimeOptionCard(
-          key: const ValueKey('runtime-option-local'),
-          icon: AppIcons.thisPhone,
-          title: l10n.commonThisPhone,
-          detail: localDetail,
-          detailColor: localWarn ? colors.warning : null,
-          selected: selected == RuntimeOption.local,
-          onTap: available ? () => setState(() => _picked = RuntimeOption.local) : null,
-        ),
-        const SizedBox(height: RuntimeOptionCard.gap),
         RuntimeOptionCard(
           key: const ValueKey('runtime-option-remote'),
           icon: AppIcons.computer,
           title: l10n.commonRemoteHost,
-          detail: light ? l10n.performanceRemoteHint : l10n.localEnvRemoteDetail,
-          recommended: available && suggested == RuntimeOption.remote,
-          selected: selected == RuntimeOption.remote,
-          onTap: () => setState(() => _picked = RuntimeOption.remote),
+          detail: l10n.localEnvRemoteDetail,
+          selected: true,
+          onTap: () {},
         ),
-        if (onTavern != null) ...[
-          const SizedBox(height: RuntimeOptionCard.gap),
-          RuntimeOptionCard(
-            key: const ValueKey('runtime-option-tavern'),
-            icon: AppIcons.tavern,
-            title: l10n.localEnvTavernTitle,
-            detail: l10n.localEnvTavernDetail,
-            selected: selected == RuntimeOption.tavern,
-            onTap: () => setState(() => _picked = RuntimeOption.tavern),
-          ),
-        ],
         const Spacer(flex: 2),
         const SizedBox(height: 24),
-        FilledButton(
-          onPressed: switch (selected) {
-            RuntimeOption.local => widget.onLocal,
-            RuntimeOption.remote => widget.onRemote,
-            RuntimeOption.tavern => onTavern,
-          },
-          child: Text(l10n.commonContinue),
-        ),
+        FilledButton(onPressed: widget.onRemote, child: Text(l10n.commonContinue)),
       ],
     );
   }

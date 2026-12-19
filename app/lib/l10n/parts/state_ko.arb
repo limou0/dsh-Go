@@ -354,6 +354,7 @@
   "stateEngineHttpRejected": "엔진이 요청을 거부했어요 ({status})",
   "stateGoalActionOffline": "{action}: 엔진에 연결할 수 없어요",
   "stateHostRemoteLabel": "{name} · 원격",
+  "stateHostDoorLabel": "{name} · 직접",
   "stateMarketHttpError": "플러그인 카탈로그를 열 수 없어요 (HTTP {status})",
   "statePluginRuntimeIncompatible": "이 플러그인은 현재 DSH 버전({version})을 지원하지 않아요.",
   "statePluginRequiredVersion": "이 플러그인은 DSH {wanted} 버전이 필요해요(현재: {current}).",

@@ -25762,6 +25762,27 @@ class L10nEs extends L10n {
   String get remoteManageHosts => 'Gestionar hosts remotos';
 
   @override
+  String get doorSectionTitle => 'Hosts directos';
+
+  @override
+  String get doorAdd => 'Añadir host directo';
+
+  @override
+  String get doorEdit => 'Editar host directo';
+
+  @override
+  String get doorIntro => 'Conéctate directamente a la puerta de DSH por Tailscale o la red local';
+
+  @override
+  String get doorAddressLabel => 'Dirección';
+
+  @override
+  String get doorAddressHint => 'P. ej., 100.68.5.23:2719';
+
+  @override
+  String get doorAddressInvalid => 'Escribe un host y un puerto válidos, p. ej. 100.68.5.23:2719';
+
+  @override
   String get remoteConnectionMethods => 'Vía SSH o DSH Remote';
 
   @override
@@ -31405,6 +31426,11 @@ class L10nEs extends L10n {
   @override
   String stateHostRemoteLabel(String name) {
     return '$name · Remoto';
+  }
+
+  @override
+  String stateHostDoorLabel(String name) {
+    return '$name · Directo';
   }
 
   @override
@@ -39157,6 +39183,10 @@ class L10nEs extends L10n {
 
   @override
   String get webRelayUnavailable => 'DSH Web no está disponible a través de DSH Remote. Ábrelo en ese equipo.';
+
+  @override
+  String get webDoorUnavailable =>
+      'DSH Web no está disponible dentro de la app para hosts directos. Ábrelo en ese equipo.';
 
   @override
   String get webSshHost => 'Host SSH';

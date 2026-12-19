@@ -9,6 +9,7 @@ import '../../runtime/local_footprint.dart';
 import '../../runtime/runtime_state.dart';
 import '../../state/computers_state.dart';
 import '../../state/connection_state.dart';
+import '../../state/door_hosts_state.dart';
 import '../../state/hosts_state.dart';
 import '../../state/slim_mode_state.dart';
 import '../common/app_sheet.dart';
@@ -76,7 +77,9 @@ class HostChip extends ConsumerWidget {
 /// with its state; picking one makes it active. [onManage] opens the remote
 /// page.
 Future<void> showHostSheet(BuildContext context, {required VoidCallback onManage}) {
-  unawaited(ProviderScope.containerOf(context, listen: false).read(hostsProvider.notifier).ready);
+  final container = ProviderScope.containerOf(context, listen: false);
+  unawaited(container.read(hostsProvider.notifier).ready);
+  unawaited(container.read(doorHostsProvider.notifier).ready);
   return showAppSheet<void>(context, isScrollControlled: true, builder: (sheet) => HostSheet(onManage: onManage));
 }
 
@@ -90,6 +93,7 @@ class HostSheet extends ConsumerWidget {
     final l10n = context.l10n;
     final active = ref.watch(activeHostProvider);
     final ssh = ref.watch(hostsProvider.select((s) => s.ssh));
+    final doors = ref.watch(doorHostsProvider.select((s) => s.hosts));
     final computers = ref.watch(computersProvider.select((s) => s.computers));
     final onThisComputer = ref.watch(thisHostPlaceProvider) != null;
     final account = ref.watch(relayAccountProvider).value;
@@ -162,6 +166,14 @@ class HostSheet extends ConsumerWidget {
                       active: active == HostRef.ssh(h.id),
                       onTap: () => pick(HostRef.ssh(h.id)),
                     ),
+                  for (final h in doors)
+                    _HostRow(
+                      host: HostRef.door(h.id),
+                      title: h.name,
+                      subtitle: h.baseUrl,
+                      active: active == HostRef.door(h.id),
+                      onTap: () => pick(HostRef.door(h.id)),
+                    ),
                   for (final h in relayHosts)
                     _HostRow(
                       host: HostRef.relay(h.id, name: h.name),
@@ -204,12 +216,14 @@ class HostSheet extends ConsumerWidget {
                       },
                     ),
                   SettingsTile(
-                    icon: ssh.isEmpty && relayHosts.isEmpty && computers.isEmpty ? AppIcons.add : AppIcons.configure,
+                    icon: ssh.isEmpty && relayHosts.isEmpty && computers.isEmpty && doors.isEmpty
+                        ? AppIcons.add
+                        : AppIcons.configure,
                     tinted: false,
-                    title: ssh.isEmpty && relayHosts.isEmpty && computers.isEmpty
+                    title: ssh.isEmpty && relayHosts.isEmpty && computers.isEmpty && doors.isEmpty
                         ? l10n.remoteConnectComputer
                         : l10n.remoteManageHosts,
-                    subtitle: ssh.isEmpty && relayHosts.isEmpty && computers.isEmpty
+                    subtitle: ssh.isEmpty && relayHosts.isEmpty && computers.isEmpty && doors.isEmpty
                         ? l10n.remoteConnectionMethods
                         : null,
                     onTap: () {

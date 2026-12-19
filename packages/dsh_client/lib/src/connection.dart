@@ -337,17 +337,40 @@ class DshConnection {
     if (response.statusCode != 303 && response.statusCode != 302) {
       throw DshHttpException(response.statusCode, 'unexpected login response', body: response.text);
     }
-    final minted = response.setCookies
-        .map((raw) => _parseSetCookie(raw, authority))
-        .whereType<DshCookie>()
-        .where((c) => c.name.startsWith('dsh-auth-'))
-        .firstOrNull;
+    final minted = _cookieFrom(response);
     if (minted == null) {
       throw const DshProtocolException('login redirect carried no dsh-auth cookie');
     }
     cookie = minted;
     return minted;
   }
+
+  /// Exchanges a plain `GET /` for a session cookie.
+  ///
+  /// A front end that owns the gate (门口) answers a cookieless request with
+  /// 303 and `Set-Cookie: dsh-auth-…`; no launch token is involved. Other
+  /// responses are refused the same way [login] refuses unexpected ones.
+  Future<DshCookie> acquireCookie() async {
+    final uri = resolve('/');
+    _trace('out', 'http', {'method': 'GET', 'path': '/'});
+    final response = await _exchange('GET', uri, followRedirects: false);
+    _trace('in', 'http', {'status': response.statusCode, 'path': '/'});
+    if (response.statusCode != 303 && response.statusCode != 302) {
+      throw DshHttpException(response.statusCode, 'unexpected login response', body: response.text);
+    }
+    final minted = _cookieFrom(response);
+    if (minted == null) {
+      throw const DshProtocolException('login redirect carried no dsh-auth cookie');
+    }
+    cookie = minted;
+    return minted;
+  }
+
+  DshCookie? _cookieFrom(DshHttpResponse response) => response.setCookies
+      .map((raw) => _parseSetCookie(raw, authority))
+      .whereType<DshCookie>()
+      .where((c) => c.name.startsWith('dsh-auth-'))
+      .firstOrNull;
 
   /// Cheap readiness probe: `GET /` with the cookie. `dsh web` prints its URL
   /// line only after startup completes, and the WebSocket route is mounted

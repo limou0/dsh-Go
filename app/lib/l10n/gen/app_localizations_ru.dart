@@ -26540,6 +26540,27 @@ class L10nRu extends L10n {
   String get remoteManageHosts => 'Удалённые хосты';
 
   @override
+  String get doorSectionTitle => 'Прямые хосты';
+
+  @override
+  String get doorAdd => 'Добавить прямой хост';
+
+  @override
+  String get doorEdit => 'Редактировать прямой хост';
+
+  @override
+  String get doorIntro => 'Прямое подключение к входу DSH через Tailscale или локальную сеть';
+
+  @override
+  String get doorAddressLabel => 'Адрес';
+
+  @override
+  String get doorAddressHint => 'Например, 100.68.5.23:2719';
+
+  @override
+  String get doorAddressInvalid => 'Укажите допустимый хост и порт, например 100.68.5.23:2719';
+
+  @override
   String get remoteConnectionMethods => 'Через SSH или DSH Remote';
 
   @override
@@ -32330,6 +32351,11 @@ class L10nRu extends L10n {
   @override
   String stateHostRemoteLabel(String name) {
     return '$name · Удалённый';
+  }
+
+  @override
+  String stateHostDoorLabel(String name) {
+    return '$name · прямое';
   }
 
   @override
@@ -40470,6 +40496,10 @@ class L10nRu extends L10n {
   @override
   String get webRelayUnavailable =>
       'Через ретрансляцию DSH Remote веб-версия недоступна — откройте её на том компьютере';
+
+  @override
+  String get webDoorUnavailable =>
+      'Для прямых хостов веб-версию нельзя открыть в приложении — откройте её на том компьютере';
 
   @override
   String get webSshHost => 'SSH-хост';

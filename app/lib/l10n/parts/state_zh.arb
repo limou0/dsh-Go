@@ -604,6 +604,14 @@
       }
     }
   },
+  "stateHostDoorLabel": "{name} · 直连",
+  "@stateHostDoorLabel": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
   "stateMarketHttpError": "插件目录暂时打不开（HTTP {status}）",
   "@stateMarketHttpError": {
     "placeholders": {

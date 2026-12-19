@@ -19,6 +19,7 @@ import '../../runtime/runtime_state.dart';
 import '../../share_code/guest_fs.dart';
 import '../../state/android_features.dart';
 import '../../state/app_mode_state.dart';
+import '../../state/door_hosts_state.dart';
 import '../../state/engine_control.dart';
 import '../../state/hosts_state.dart';
 import '../../state/notify_state.dart';
@@ -296,12 +297,18 @@ class _RootGateState extends ConsumerState<RootGate> {
   /// without one returns to the choice.
   Future<void> _useRemote() async {
     if (_pickingRemote) return;
-    // Picked on first run's choice: 要精简一点吗 follows, as it does for 本机.
-    final fromChoice = _chooseRuntime && !_beside && _step == OnboardingStep.runtime;
     _pickingRemote = true;
     _observeSetup(UsageOperation.onboardingRemote);
     try {
-      await Navigator.of(context).push(MaterialPageRoute<void>(builder: (_) => const RemoteScreen()));
+      await ref.read(doorHostsProvider.notifier).ready;
+      if (!mounted) return;
+      final door = ref.read(doorHostsProvider).hosts.firstOrNull;
+      if (door != null) {
+        // The built-in 门口 needs no picker on first run.
+        ref.read(activeHostProvider.notifier).select(HostRef.door(door.id));
+      } else {
+        await Navigator.of(context).push(MaterialPageRoute<void>(builder: (_) => const RemoteScreen()));
+      }
     } finally {
       _pickingRemote = false;
     }
@@ -316,7 +323,7 @@ class _RootGateState extends ConsumerState<RootGate> {
     // notifications once the channels exist, before the first reply lands.
     unawaited(ref.read(notifyChannelProvider).status().then<void>((_) {}, onError: (_) {}));
     _autoStartDone = true;
-    _goTo(fromChoice ? OnboardingStep.slim : null);
+    _goTo(null);
   }
 
   /// 「和角色聊天」: 酒馆 talks to the model itself, so it needs neither the

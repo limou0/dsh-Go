@@ -354,6 +354,7 @@
   "stateEngineHttpRejected": "エンジンがリクエストを拒否しました（{status}）",
   "stateGoalActionOffline": "{action}：エンジンに接続できません",
   "stateHostRemoteLabel": "{name} · リモート",
+  "stateHostDoorLabel": "{name} · 直結",
   "stateMarketHttpError": "プラグインカタログを開けませんでした（HTTP {status}）",
   "statePluginRuntimeIncompatible": "このプラグインは現在のDSHバージョン（{version}）に対応していません。",
   "statePluginRequiredVersion": "このプラグインにはDSH {wanted} が必要です（現在：{current}）。",

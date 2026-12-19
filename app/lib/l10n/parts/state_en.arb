@@ -361,6 +361,7 @@
   "stateEngineHttpRejected": "The engine rejected the request ({status})",
   "stateGoalActionOffline": "{action}: Can’t reach the engine",
   "stateHostRemoteLabel": "{name} · Remote",
+  "stateHostDoorLabel": "{name} · Direct",
   "stateMarketHttpError": "Can’t open the plugin catalog (HTTP {status})",
   "statePluginRuntimeIncompatible": "This plugin doesn’t support the current DSH version ({version}).",
   "statePluginRequiredVersion": "This plugin requires DSH {wanted}. Current version: {current}.",

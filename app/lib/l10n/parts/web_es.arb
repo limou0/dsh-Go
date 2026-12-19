@@ -2,6 +2,7 @@
   "webTitle": "DSH Web",
   "webSshAppOnly": "Los enlaces por túnel SSH solo se abren en la app",
   "webRelayUnavailable": "DSH Web no está disponible a través de DSH Remote. Ábrelo en ese equipo.",
+  "webDoorUnavailable": "DSH Web no está disponible dentro de la app para hosts directos. Ábrelo en ese equipo.",
   "webSshHost": "Host SSH",
   "webLocalAppOnly": "El enlace de este teléfono incluye un token de inicio y solo se abre en la app",
   "webEngineStatus": "Estado del motor",

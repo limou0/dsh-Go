@@ -14939,6 +14939,13 @@
   "remoteRelaySwitchWarning": "DSH Remote 一次只连一台主机，切换会断开上一台",
   "remoteConnectComputer": "连接电脑或服务器",
   "remoteManageHosts": "管理远程主机",
+  "doorSectionTitle": "直连主机",
+  "doorAdd": "添加直连主机",
+  "doorEdit": "编辑直连主机",
+  "doorIntro": "经 Tailscale 或局域网直接连接 DSH 门口",
+  "doorAddressLabel": "地址",
+  "doorAddressHint": "例如 100.68.5.23:2719",
+  "doorAddressInvalid": "地址格式不对，填写主机和端口，例如 100.68.5.23:2719",
   "remoteConnectionMethods": "通过 SSH 或 DSH Remote",
   "remoteRelayLoginRequired": "填写服务器地址、邮箱和密码",
   "remoteErrSignIn": "没能登录",
@@ -18026,6 +18033,14 @@
   },
   "stateHostRemoteLabel": "{name} · 远程",
   "@stateHostRemoteLabel": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "stateHostDoorLabel": "{name} · 直连",
+  "@stateHostDoorLabel": {
     "placeholders": {
       "name": {
         "type": "String"
@@ -23458,6 +23473,7 @@
   "webTitle": "DSH 网页版",
   "webSshAppOnly": "经 SSH 隧道的地址只能在 App 内打开",
   "webRelayUnavailable": "经 DSH Remote 中转时打不开网页版，请在那台电脑上打开",
+  "webDoorUnavailable": "直连主机不支持在 App 内打开网页版，请在电脑上打开",
   "webSshHost": "SSH 主机",
   "webLocalAppOnly": "本机地址带启动令牌，只能在 App 内打开",
   "webEngineStatus": "引擎状态",

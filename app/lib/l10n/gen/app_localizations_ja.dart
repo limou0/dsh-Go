@@ -24380,6 +24380,27 @@ class L10nJa extends L10n {
   String get remoteManageHosts => 'リモートホストを管理';
 
   @override
+  String get doorSectionTitle => '直結ホスト';
+
+  @override
+  String get doorAdd => '直結ホストを追加';
+
+  @override
+  String get doorEdit => '直結ホストを編集';
+
+  @override
+  String get doorIntro => 'Tailscale またはローカルネットワークから DSH の入口に直接接続します';
+
+  @override
+  String get doorAddressLabel => 'アドレス';
+
+  @override
+  String get doorAddressHint => '例：100.68.5.23:2719';
+
+  @override
+  String get doorAddressInvalid => 'ホストとポートを正しく入力してください（例：100.68.5.23:2719）';
+
+  @override
   String get remoteConnectionMethods => 'SSH または DSH Remote 経由';
 
   @override
@@ -29618,6 +29639,11 @@ class L10nJa extends L10n {
   @override
   String stateHostRemoteLabel(String name) {
     return '$name · リモート';
+  }
+
+  @override
+  String stateHostDoorLabel(String name) {
+    return '$name · 直結';
   }
 
   @override
@@ -36775,6 +36801,9 @@ class L10nJa extends L10n {
 
   @override
   String get webRelayUnavailable => 'DSH Remote経由ではDSH Webを開けません。対象のPC上で開いてください';
+
+  @override
+  String get webDoorUnavailable => '直結ホストではアプリ内で DSH Web を開けません。パソコンで開いてください';
 
   @override
   String get webSshHost => 'SSHホスト';

@@ -24308,6 +24308,27 @@ class L10nZh extends L10n {
   String get remoteManageHosts => '管理远程主机';
 
   @override
+  String get doorSectionTitle => '直连主机';
+
+  @override
+  String get doorAdd => '添加直连主机';
+
+  @override
+  String get doorEdit => '编辑直连主机';
+
+  @override
+  String get doorIntro => '经 Tailscale 或局域网直接连接 DSH 门口';
+
+  @override
+  String get doorAddressLabel => '地址';
+
+  @override
+  String get doorAddressHint => '例如 100.68.5.23:2719';
+
+  @override
+  String get doorAddressInvalid => '地址格式不对，填写主机和端口，例如 100.68.5.23:2719';
+
+  @override
   String get remoteConnectionMethods => '通过 SSH 或 DSH Remote';
 
   @override
@@ -29525,6 +29546,11 @@ class L10nZh extends L10n {
   @override
   String stateHostRemoteLabel(String name) {
     return '$name · 远程';
+  }
+
+  @override
+  String stateHostDoorLabel(String name) {
+    return '$name · 直连';
   }
 
   @override
@@ -36666,6 +36692,9 @@ class L10nZh extends L10n {
 
   @override
   String get webRelayUnavailable => '经 DSH Remote 中转时打不开网页版，请在那台电脑上打开';
+
+  @override
+  String get webDoorUnavailable => '直连主机不支持在 App 内打开网页版，请在电脑上打开';
 
   @override
   String get webSshHost => 'SSH 主机';

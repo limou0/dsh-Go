@@ -2,6 +2,7 @@
   "webTitle": "DSH Web",
   "webSshAppOnly": "SSHトンネル経由のURLはアプリ内でのみ開けます",
   "webRelayUnavailable": "DSH Remote経由ではDSH Webを開けません。対象のPC上で開いてください",
+  "webDoorUnavailable": "直結ホストではアプリ内で DSH Web を開けません。パソコンで開いてください",
   "webSshHost": "SSHホスト",
   "webLocalAppOnly": "ローカルURLには起動トークンが含まれるため、アプリ内でのみ開けます",
   "webEngineStatus": "エンジン状態",

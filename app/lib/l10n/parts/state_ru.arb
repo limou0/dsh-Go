@@ -354,6 +354,7 @@
   "stateEngineHttpRejected": "Движок отклонил запрос ({status})",
   "stateGoalActionOffline": "{action}: нет связи с движком",
   "stateHostRemoteLabel": "{name} · Удалённый",
+  "stateHostDoorLabel": "{name} · прямое",
   "stateMarketHttpError": "Не удаётся открыть каталог плагинов (HTTP {status})",
   "statePluginRuntimeIncompatible": "Этот плагин не поддерживает текущую версию DSH ({version}).",
   "statePluginRequiredVersion": "Этому плагину требуется DSH {wanted}. Текущая версия: {current}.",

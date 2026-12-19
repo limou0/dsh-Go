@@ -354,6 +354,7 @@
   "stateEngineHttpRejected": "El motor rechazó la solicitud ({status})",
   "stateGoalActionOffline": "{action}: sin conexión con el motor",
   "stateHostRemoteLabel": "{name} · Remoto",
+  "stateHostDoorLabel": "{name} · Directo",
   "stateMarketHttpError": "No se puede abrir el catálogo de plugins (HTTP {status})",
   "statePluginRuntimeIncompatible": "Este plugin no es compatible con la versión actual de DSH ({version}).",
   "statePluginRequiredVersion": "Este plugin requiere DSH {wanted}. Versión actual: {current}.",

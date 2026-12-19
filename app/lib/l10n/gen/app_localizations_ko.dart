@@ -24427,6 +24427,27 @@ class L10nKo extends L10n {
   String get remoteManageHosts => '원격 호스트 관리';
 
   @override
+  String get doorSectionTitle => '직접 호스트';
+
+  @override
+  String get doorAdd => '직접 호스트 추가';
+
+  @override
+  String get doorEdit => '직접 호스트 편집';
+
+  @override
+  String get doorIntro => 'Tailscale 또는 로컬 네트워크를 통해 DSH 입구에 직접 연결해요';
+
+  @override
+  String get doorAddressLabel => '주소';
+
+  @override
+  String get doorAddressHint => '예: 100.68.5.23:2719';
+
+  @override
+  String get doorAddressInvalid => '올바른 호스트와 포트를 입력하세요(예: 100.68.5.23:2719)';
+
+  @override
   String get remoteConnectionMethods => 'SSH 또는 DSH Remote로 연결';
 
   @override
@@ -29671,6 +29692,11 @@ class L10nKo extends L10n {
   @override
   String stateHostRemoteLabel(String name) {
     return '$name · 원격';
+  }
+
+  @override
+  String stateHostDoorLabel(String name) {
+    return '$name · 직접';
   }
 
   @override
@@ -36831,6 +36857,9 @@ class L10nKo extends L10n {
 
   @override
   String get webRelayUnavailable => 'DSH Remote 릴레이로 연결 중에는 DSH Web을 열 수 없어요. 해당 컴퓨터에서 직접 열어 주세요';
+
+  @override
+  String get webDoorUnavailable => '직접 호스트에서는 앱 안에서 DSH Web을 열 수 없어요. 해당 컴퓨터에서 열어 주세요';
 
   @override
   String get webSshHost => 'SSH 호스트';

@@ -5,6 +5,7 @@ import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../l10n/l10n.dart';
+import '../../remote/door/door_host_config.dart';
 import '../../remote/relay/relay_backend.dart';
 import '../../runtime/local_footprint.dart';
 import '../../runtime/runtime_state.dart';
@@ -13,6 +14,7 @@ import '../../state/app_info.dart';
 import '../../state/connection_state.dart';
 import '../../state/device_hub_state.dart';
 import '../../state/computers_state.dart';
+import '../../state/door_hosts_state.dart';
 import '../../state/hosts_state.dart';
 import '../account/account_widgets.dart' show AccountAvatar;
 import '../common/app_dialog.dart';
@@ -25,6 +27,7 @@ import '../theme/app_icons.dart';
 import '../theme/theme.dart';
 import '../web/web_view_page.dart';
 import 'devices_page.dart';
+import 'door_host_form.dart';
 import 'host_key_dialog.dart';
 import 'host_status.dart';
 import 'link_progress.dart';
@@ -61,6 +64,7 @@ class _RemoteScreenState extends ConsumerState<RemoteScreen> {
     WidgetsBinding.instance.addPostFrameCallback((_) {
       if (!mounted) return;
       unawaited(ref.read(hostsProvider.notifier).ready);
+      unawaited(ref.read(doorHostsProvider.notifier).ready);
       unawaited(ref.read(relayAccountProvider.notifier).refresh());
     });
   }
@@ -135,11 +139,21 @@ class _RemoteScreenState extends ConsumerState<RemoteScreen> {
     if (nothingHere && ref.read(activeHostProvider).isLocal) await _use(HostRef.ssh(saved.id));
   }
 
+  Future<void> _addDoor() async {
+    final saved = await Navigator.of(context)
+        .push<DoorHostConfig>(MaterialPageRoute(builder: (_) => const DoorHostFormPage()));
+    if (saved == null || !mounted) return;
+    final nothingHere = ref.read(localRuntimeProvider).status.runtimeMissing;
+    if (nothingHere && ref.read(activeHostProvider).isLocal) await _use(HostRef.door(saved.id));
+  }
+
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
     final ssh = ref.watch(hostsProvider.select((s) => s.ssh));
     final readFailed = ref.watch(hostsProvider.select((s) => s.readError != null));
+    final doors = ref.watch(doorHostsProvider.select((s) => s.hosts));
+    final doorReadFailed = ref.watch(doorHostsProvider.select((s) => s.readError != null));
     final active = ref.watch(activeHostProvider);
     final (signedIn, refreshing) = ref.watch(
       relayAccountProvider.select((a) => (a.value?.signedIn ?? false, a.value?.refreshing ?? false)),
@@ -158,6 +172,38 @@ class _RemoteScreenState extends ConsumerState<RemoteScreen> {
         const AskAiButton(AskAiTopic.remote),
       ],
       children: [
+        SettingsSection(
+          title: l10n.doorSectionTitle,
+          footer: Text(l10n.doorIntro),
+          children: [
+            if (doorReadFailed)
+              SettingsTile(
+                key: const ValueKey('retry-door-host-list'),
+                icon: AppIcons.refresh,
+                title: l10n.commonRetry,
+                subtitle: l10n.commonFailedTryAgain,
+                onTap: () => unawaited(ref.read(doorHostsProvider.notifier).ready),
+              ),
+            for (final h in doors)
+              SettingsTile(
+                icon: AppIcons.computer,
+                tinted: false,
+                title: h.name,
+                subtitle: h.baseUrl,
+                onTap: () => unawaited(_use(HostRef.door(h.id))),
+                trailing: active == HostRef.door(h.id)
+                    ? Icon(AppIcons.selected, size: 20, color: Theme.of(context).colorScheme.primary)
+                    : const SizedBox(width: 20),
+              ),
+            SettingsTile(
+              icon: AppIcons.add,
+              tinted: false,
+              title: l10n.doorAdd,
+              subtitle: doors.isEmpty ? l10n.doorIntro : null,
+              onTap: () => unawaited(_addDoor()),
+            ),
+          ],
+        ),
         const _AccountCard(),
         _ActiveCard(active: active),
         if (signedIn) _RelayHostsSection(onUse: (h) => unawaited(_use(h)), onOffline: _useOffline),

@@ -25443,6 +25443,27 @@ class L10nEn extends L10n {
   String get remoteManageHosts => 'Manage remote hosts';
 
   @override
+  String get doorSectionTitle => 'Direct hosts';
+
+  @override
+  String get doorAdd => 'Add direct host';
+
+  @override
+  String get doorEdit => 'Edit direct host';
+
+  @override
+  String get doorIntro => 'Connect directly to a DSH door over Tailscale or the local network';
+
+  @override
+  String get doorAddressLabel => 'Address';
+
+  @override
+  String get doorAddressHint => 'e.g. 100.68.5.23:2719';
+
+  @override
+  String get doorAddressInvalid => 'Enter a valid host and port, e.g. 100.68.5.23:2719';
+
+  @override
   String get remoteConnectionMethods => 'Via SSH or DSH Remote';
 
   @override
@@ -31016,6 +31037,11 @@ class L10nEn extends L10n {
   @override
   String stateHostRemoteLabel(String name) {
     return '$name · Remote';
+  }
+
+  @override
+  String stateHostDoorLabel(String name) {
+    return '$name · Direct';
   }
 
   @override
@@ -38492,6 +38518,9 @@ class L10nEn extends L10n {
 
   @override
   String get webRelayUnavailable => 'DSH Web isn’t available through DSH Remote. Open it on that computer.';
+
+  @override
+  String get webDoorUnavailable => 'DSH Web can’t be opened inside the app for direct hosts. Open it on that computer.';
 
   @override
   String get webSshHost => 'SSH host';

@@ -63,11 +63,12 @@ void main() {
   setUp(() => SharedPreferences.setMockInitialValues({}));
 
   group('the choice', () {
-    test('nothing is put away until the person says so', () async {
+    test('a fresh install puts away everything beyond the chat', () async {
       final slim = (await _loaded()).read(slimModeProvider);
       expect(slim.loaded, isTrue);
-      expect(slim.on, isFalse);
-      expect(slim.modes, AppMode.values);
+      expect(slim.on, isTrue);
+      expect(slim.hidden, SlimFeature.values.toSet());
+      expect(slim.modes, [AppMode.work]);
     });
 
     test('kept across launches, in the order it lists them; an unknown name is let go', () async {
@@ -87,6 +88,7 @@ void main() {
     test('one switch at a time leaves the rest as they are', () async {
       final container = await _loaded();
       final notifier = container.read(slimModeProvider.notifier);
+      await notifier.set({SlimFeature.companion, SlimFeature.pets});
       await notifier.show(SlimFeature.companion, false);
       await notifier.show(SlimFeature.pets, false);
       await notifier.show(SlimFeature.companion, true);
@@ -101,6 +103,7 @@ void main() {
         final container = ProviderContainer(overrides: [companionResidencyProvider.overrideWith(() => residency)]);
         addTearDown(container.dispose);
         await container.read(slimModeProvider.notifier).ready;
+        await container.read(slimModeProvider.notifier).set({});
         await container.read(slimModeProvider.notifier).show(SlimFeature.companion, false);
         await Future<void>.delayed(Duration.zero);
         expect(residency.asked, on ? [false] : isEmpty);
@@ -181,12 +184,15 @@ void main() {
 
     await tester.tap(find.byKey(const ValueKey('slim-tavern')));
     await tester.pumpAndSettle();
-    expect(container.read(slimModeProvider).hidden, {SlimFeature.tavern});
+    expect(container.read(slimModeProvider).hidden, SlimFeature.values.toSet()..remove(SlimFeature.tavern));
     final prefs = await SharedPreferences.getInstance();
-    expect(prefs.getStringList(SlimModeController.key), ['tavern']);
+    expect(prefs.getStringList(SlimModeController.key), [
+      for (final feature in SlimFeature.values)
+        if (feature != SlimFeature.tavern) feature.name,
+    ]);
 
     await tester.tap(find.byKey(const ValueKey('slim-tavern')));
     await tester.pumpAndSettle();
-    expect(container.read(slimModeProvider).on, isFalse);
+    expect(container.read(slimModeProvider).hidden, SlimFeature.values.toSet());
   });
 }

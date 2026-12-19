@@ -78,7 +78,10 @@ class SlimModeController extends Notifier<SlimModeState> {
     try {
       final prefs = await SharedPreferences.getInstance();
       final names = SlimFeature.values.asNameMap();
-      hidden = {for (final name in prefs.getStringList(key) ?? const <String>[]) ?names[name]};
+      final stored = prefs.getStringList(key);
+      hidden = stored == null
+          ? SlimFeature.values.toSet()
+          : {for (final name in stored) ?names[name]};
     } catch (_) {
       // No preferences backend (tests) or an unreadable store: everything shows.
     }

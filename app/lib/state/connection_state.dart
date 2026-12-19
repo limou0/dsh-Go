@@ -8,6 +8,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../l10n/l10n.dart';
 import '../remote/computer/computer_link.dart';
 import '../remote/computer/computer_road.dart';
+import '../remote/door/door_link.dart';
 import '../remote/link_status.dart';
 import '../remote/network_watch.dart';
 import '../remote/relay/relay_backend.dart';
@@ -21,6 +22,7 @@ import '../usage/usage_stats.dart';
 import 'agent_backend_state.dart' show agentBackendChoiceProvider;
 import 'agent_host_state.dart';
 import 'computers_state.dart';
+import 'door_hosts_state.dart';
 import 'hosts_state.dart';
 import 'permission_default_repair.dart';
 import 'provider_backend.dart';
@@ -261,6 +263,23 @@ final hostLinkProvider = Provider.autoDispose.family<HostLink?, HostRef>((ref, h
       _observeRemoteLink(ref, link, host.kind);
       ref.onDispose(() => unawaited(link.close()));
       return link;
+    case HostKind.door:
+      final key = ref.watch(doorHostsProvider.select((s) => s.byId(host.id)?.connectionKey));
+      if (key == null) return null;
+      final config = ref.read(doorHostsProvider).byId(host.id)!;
+      final link = DoorHostLink(
+        config: config,
+        loadCookie: () => ref.read(doorHostsProvider.notifier).loadCookie(host.id),
+        saveCookie: (cookie) => ref.read(doorHostsProvider.notifier).saveCookie(host.id, cookie),
+        clearCookie: () => ref.read(doorHostsProvider.notifier).clearCookie(host.id),
+        kicks: ref.read(networkKicksProvider),
+      );
+      ref.listen(doorHostsProvider.select((s) => s.byId(host.id)), (_, next) {
+        if (next != null && next.connectionKey == link.config.connectionKey) link.updateConfig(next);
+      });
+      _observeRemoteLink(ref, link, host.kind);
+      ref.onDispose(() => unawaited(link.close()));
+      return link;
     case HostKind.computer:
       final road = ref.watch(computerRoadProvider(host));
       if (road == null) return null;
@@ -383,6 +402,7 @@ final hostNameProvider = Provider.autoDispose.family<String?, HostRef>((ref, hos
       host.isThisComputer
           ? appL10n.computerThisComputer
           : ref.watch(computersProvider.select((s) => s.byId(host.id)?.name)),
+    HostKind.door => ref.watch(doorHostsProvider.select((s) => s.byId(host.id)?.name)),
   };
 });
 
@@ -737,6 +757,12 @@ AsyncValue<HostConnection?> _connectionForHost(Ref ref, HostRef host) {
       if (!loaded) return ref.watch(hostsProvider.select((s) => s.readError)) ?? const AsyncLoading();
       return ref.watch(remoteConnectionProvider(host));
     case HostKind.relay:
+      return ref.watch(remoteConnectionProvider(host));
+    case HostKind.door:
+      final known = ref.watch(doorHostsProvider.select((s) => !s.loaded || s.byId(host.id) != null));
+      if (!known) return defaultConnection();
+      final loaded = ref.watch(doorHostsProvider.select((s) => s.loaded));
+      if (!loaded) return ref.watch(doorHostsProvider.select((s) => s.readError)) ?? const AsyncLoading();
       return ref.watch(remoteConnectionProvider(host));
     case HostKind.computer:
       final known = ref.watch(
